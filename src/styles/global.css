@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Celebration Treasure — Global Design System & Tokens
+   Every Celebration. One Destination.
+   ========================================================================== */
+
+:root {
+  /* Primary Brand & Purple Spectrum */
+  --color-primary: #4c0e5e;
+  --color-primary-dark: #340842;
+  --color-primary-light: #6e1c85;
+  --color-primary-soft: #9c1c6b;
+  --color-magenta: #b31d6b;
+  --color-accent-pink: #d84b8c;
+
+  /* Gold Decorative Accents */
+  --color-gold: #c99636;
+  --color-gold-light: #e5bc5b;
+  --color-gold-shimmer: #f5db8c;
+  --color-gold-dark: #9e721e;
+
+  /* Soft Pink & Lavender Backgrounds */
+  --color-bg-page: #fdf6fa;
+  --color-bg-blush: #fbeaf3;
+  --color-bg-lavender: #f4eaf9;
+  --color-bg-lavender-deep: #ead9f5;
+  --color-bg-hero: linear-gradient(135deg, #f9e6f0 0%, #f5e5f7 48%, #efe0f6 100%);
+  --color-bg-banner: linear-gradient(90deg, #f6e7f9 0%, #fceaf4 50%, #f4e4f8 100%);
+
+  /* Surfaces & Cards */
+  --color-surface: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.88);
+  --color-surface-muted: #faf3f8;
+  --color-surface-tint: #f8eff7;
+
+  /* Text Colors */
+  --color-text-primary: #2d0a38;
+  --color-text-heading: #4a0e5c;
+  --color-text-secondary: #5e446b;
+  --color-text-muted: #7c6788;
+  --color-text-on-primary: #ffffff;
+
+  /* Borders & Dividers */
+  --color-border-subtle: rgba(110, 28, 133, 0.11);
+  --color-border-medium: rgba(110, 28, 133, 0.22);
+  --color-border-gold: rgba(201, 150, 54, 0.38);
+
+  /* Semantic Status */
+  --color-success: #1b8a5a;
+  --color-success-bg: #eaf8f1;
+  --color-warning: #c87b16;
+  --color-warning-bg: #fef6e7;
+  --color-danger: #c62849;
+  --color-danger-bg: #fdecef;
+  --color-info: #5d3fa3;
+  --color-info-bg: #f1ecfc;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #5a126f 0%, #7d1b87 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #470c59 0%, #681473 100%);
+  --gradient-gold: linear-gradient(135deg, #c99636 0%, #ecc568 50%, #b88424 100%);
+  --gradient-romantic: linear-gradient(135deg, #74167e 0%, #b31d6b 100%);
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Shadows */
+  --shadow-xs: 0 2px 8px rgba(76, 14, 94, 0.05);
+  --shadow-sm: 0 6px 18px rgba(76, 14, 94, 0.07);
+  --shadow-md: 0 12px 32px rgba(76, 14, 94, 0.1);
+  --shadow-lg: 0 20px 50px rgba(76, 14, 94, 0.14);
+  --shadow-pill: 0 10px 30px rgba(76, 14, 94, 0.12);
+  --shadow-button: 0 8px 22px rgba(90, 18, 111, 0.28);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 1380px;
+  --header-height: 74px;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   CSS Reset & Base Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--color-text-heading);
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* Shared container utility class */
+.ct-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (max-width: 767px) {
+  .ct-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

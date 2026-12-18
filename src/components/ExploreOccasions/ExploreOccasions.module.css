@@ -1,0 +1,162 @@
+.section {
+  padding: 12px 0 36px;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topHeart {
+  margin-bottom: 4px;
+}
+
+.titleRow {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-medium);
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  padding: 7px 7px 11px;
+  box-shadow: var(--shadow-xs);
+  height: 100%;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-medium);
+}
+
+.imageWrap {
+  width: 100%;
+  aspect-ratio: 1 / 0.84;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--color-bg-blush);
+  margin-bottom: 9px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+.cardBody {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+  padding: 0 3px;
+}
+
+.cardText {
+  min-width: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardTagline {
+  font-size: 0.65rem;
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+.arrowCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.card:hover .arrowCircle {
+  background: var(--color-primary-soft);
+  transform: translateX(2px);
+}
+
+.arrowIcon {
+  font-size: 0.88rem !important;
+}
+
+@media (max-width: 1320px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cardTitle {
+    font-size: 0.9rem;
+  }
+  .cardTagline {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .heading {
+    white-space: normal;
+  }
+}

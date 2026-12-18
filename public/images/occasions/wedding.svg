@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFF7FA"/>
+      <stop offset="55%" stop-color="#FBE8F0"/>
+      <stop offset="100%" stop-color="#F2D7E8"/>
+    </radialGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1B8"/>
+      <stop offset="35%" stop-color="#E5B752"/>
+      <stop offset="70%" stop-color="#B98321"/>
+      <stop offset="100%" stop-color="#F7DC88"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE49B"/>
+      <stop offset="45%" stop-color="#D49D35"/>
+      <stop offset="100%" stop-color="#8F6012"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#7B355C" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="320" height="260" fill="url(#bg)"/>
+  <path d="M0 175 Q90 140 170 175 T320 165 L320 260 L0 260 Z" fill="#F9E5EE" opacity="0.8"/>
+  <path d="M0 205 Q110 180 210 205 T320 195 L320 260 L0 260 Z" fill="#FFF7FA" opacity="0.7"/>
+  <circle cx="52" cy="50" r="18" fill="#FFF" opacity="0.45"/>
+  <circle cx="268" cy="48" r="24" fill="#FFF" opacity="0.38"/>
+  <circle cx="250" cy="215" r="8" fill="#FFF" opacity="0.75"/>
+  <circle cx="62" cy="208" r="6" fill="#FCE5EC"/>
+  <g filter="url(#softShadow)">
+    <circle cx="132" cy="134" r="46" stroke="url(#gold1)" stroke-width="14"/>
+    <circle cx="132" cy="134" r="46" stroke="#FFF8DC" stroke-width="2" opacity="0.7"/>
+    <circle cx="188" cy="134" r="46" stroke="url(#gold2)" stroke-width="14"/>
+    <circle cx="188" cy="134" r="46" stroke="#FFF6D2" stroke-width="2" opacity="0.65"/>
+    <path d="M160 98 A46 46 0 0 1 178 134" stroke="url(#gold1)" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <path d="M116 90 L120 98 L128 102 L120 106 L116 114 L112 106 L104 102 L112 98 Z" fill="#FFFDF4"/>
+  <path d="M225 94 L228 100 L234 103 L228 106 L225 112 L222 106 L216 103 L222 100 Z" fill="#FFFDF4"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <defs>
+    <radialGradient id="bsbg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FAF5FF"/>
+      <stop offset="60%" stop-color="#EDE1FA"/>
+      <stop offset="100%" stop-color="#DCC7F5"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#F2D7B9"/>
+      <stop offset="65%" stop-color="#D7AF84"/>
+      <stop offset="100%" stop-color="#B08153"/>
+    </radialGradient>
+    <filter id="tShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#5B3D78" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="320" height="260" fill="url(#bsbg)"/>
+  <circle cx="62" cy="54" r="18" fill="#FFF" opacity="0.5"/>
+  <circle cx="256" cy="64" r="14" fill="#FFF" opacity="0.45"/>
+  <g filter="url(#tShadow)">
+    <circle cx="118" cy="66" r="22" fill="url(#fur)"/><circle cx="118" cy="66" r="12" fill="#F4E3CE"/>
+    <circle cx="202" cy="66" r="22" fill="url(#fur)"/><circle cx="202" cy="66" r="12" fill="#F4E3CE"/>
+    <ellipse cx="160" cy="166" rx="52" ry="56" fill="url(#fur)"/>
+    <ellipse cx="160" cy="172" rx="34" ry="38" fill="#F5E4D0"/>
+    <circle cx="160" cy="100" r="46" fill="url(#fur)"/>
+    <ellipse cx="160" cy="112" rx="22" ry="17" fill="#F6E7D5"/>
+    <circle cx="142" cy="94" r="5" fill="#2E1C14"/><circle cx="178" cy="94" r="5" fill="#2E1C14"/>
+    <ellipse cx="160" cy="106" rx="7" ry="5" fill="#4E2D1D"/>
+    <path d="M153 114 Q160 120 167 114" stroke="#4E2D1D" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="108" cy="158" rx="18" ry="28" transform="rotate(24 108 158)" fill="url(#fur)"/>
+    <ellipse cx="212" cy="158" rx="18" ry="28" transform="rotate(-24 212 158)" fill="url(#fur)"/>
+    <ellipse cx="122" cy="204" rx="22" ry="16" fill="url(#fur)"/><ellipse cx="122" cy="204" rx="12" ry="9" fill="#F4E3CE"/>
+    <ellipse cx="198" cy="204" rx="22" ry="16" fill="url(#fur)"/><ellipse cx="198" cy="204" rx="12" ry="9" fill="#F4E3CE"/>
+  </g>
+</svg>

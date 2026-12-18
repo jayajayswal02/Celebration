@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none">
+  <defs>
+    <linearGradient id="wwbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF1F7"/>
+      <stop offset="100%" stop-color="#EDE0F7"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4C0E5E"/>
+      <stop offset="100%" stop-color="#7D1B87"/>
+    </linearGradient>
+    <filter id="pShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#4C0E5E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="480" height="340" fill="url(#wwbg)"/>
+  <circle cx="410" cy="60" r="44" fill="#F7D9EA" opacity="0.7"/>
+  <circle cx="70" cy="270" r="56" fill="#E6D2F5" opacity="0.6"/>
+  <g filter="url(#pShadow)">
+    <rect x="64" y="42" width="320" height="218" rx="16" fill="#FFFFFF" stroke="#E8D7EE" stroke-width="2"/>
+    <rect x="64" y="42" width="320" height="28" rx="16" fill="#F9F1FA"/>
+    <circle cx="84" cy="56" r="4.5" fill="#E598B8"/><circle cx="98" cy="56" r="4.5" fill="#E5BC5B"/><circle cx="112" cy="56" r="4.5" fill="#B590D6"/>
+    <rect x="82" y="84" width="284" height="86" rx="12" fill="url(#frame)"/>
+    <text x="224" y="118" text-anchor="middle" fill="#F5DB8C" font-family="Georgia, serif" font-size="13" letter-spacing="2">SAVE THE DATE</text>
+    <text x="224" y="144" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="bold">Aarav &amp; Ananya</text>
+    <rect x="82" y="182" width="88" height="58" rx="10" fill="#FDF5F9" stroke="#F0D8E8"/>
+    <rect x="180" y="182" width="88" height="58" rx="10" fill="#FDF5F9" stroke="#F0D8E8"/>
+    <rect x="278" y="182" width="88" height="58" rx="10" fill="#FDF5F9" stroke="#F0D8E8"/>
+    <text x="126" y="209" text-anchor="middle" fill="#4C0E5E" font-family="sans-serif" font-size="11" font-weight="bold">24 DAYS</text>
+    <text x="126" y="224" text-anchor="middle" fill="#8C6E96" font-family="sans-serif" font-size="9">Countdown</text>
+    <text x="224" y="209" text-anchor="middle" fill="#4C0E5E" font-family="sans-serif" font-size="11" font-weight="bold">RSVP</text>
+    <text x="224" y="224" text-anchor="middle" fill="#8C6E96" font-family="sans-serif" font-size="9">142 Guests</text>
+    <text x="322" y="209" text-anchor="middle" fill="#4C0E5E" font-family="sans-serif" font-size="11" font-weight="bold">GALLERY</text>
+    <text x="322" y="224" text-anchor="middle" fill="#8C6E96" font-family="sans-serif" font-size="9">48 Photos</text>
+    <rect x="336" y="114" width="102" height="186" rx="18" fill="#2A0936" stroke="#D9B4EC" stroke-width="2"/>
+    <rect x="344" y="126" width="86" height="162" rx="12" fill="#FFF9FC"/>
+    <rect x="352" y="136" width="70" height="54" rx="8" fill="#5A126F"/>
+    <text x="387" y="167" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="11">Our Story</text>
+    <rect x="352" y="200" width="70" height="10" rx="5" fill="#F0D8EA"/>
+    <rect x="352" y="216" width="52" height="8" rx="4" fill="#F5E5F1"/>
+    <rect x="352" y="240" width="70" height="24" rx="12" fill="#9C1C6B"/>
+    <text x="387" y="256" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">RSVP Now</text>
+  </g>
+</svg>

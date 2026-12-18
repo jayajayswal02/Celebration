@@ -1,0 +1,92 @@
+.section {
+  padding: 6px 0 56px;
+}
+
+.outerWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.starLeft,
+.starRight {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.banner {
+  flex: 1;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--color-bg-banner);
+  border: 1px solid rgba(110, 28, 133, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 16px 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.leftContent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.giftBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  color: var(--color-primary);
+  line-height: 1.45;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-2px);
+  background: var(--gradient-primary-hover);
+}
+
+@media (max-width: 960px) {
+  .banner {
+    border-radius: var(--radius-lg);
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
+  }
+  .leftContent {
+    flex-direction: column;
+  }
+  .starLeft,
+  .starRight {
+    display: none;
+  }
+}
