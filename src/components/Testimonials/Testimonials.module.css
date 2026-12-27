@@ -1,5 +1,5 @@
 .section {
-  padding: 58px 0;
+  padding: 66px 0;
   background: var(--color-bg-blush);
   border-top: 1px solid var(--color-border-subtle);
   border-bottom: 1px solid var(--color-border-subtle);
@@ -7,7 +7,7 @@
 
 .header {
   text-align: center;
-  max-width: 600px;
+  max-width: 660px;
   margin: 0 auto 36px;
 }
 
@@ -23,19 +23,51 @@
 
 .heading {
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   color: var(--color-primary);
   margin-bottom: 8px;
 }
 
 .lead {
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+  margin-bottom: 14px;
+}
+
+.sampleNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-medium);
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.noticeIcon {
+  font-size: 0.95rem !important;
+  color: var(--color-primary-soft);
+}
+
+.carouselShell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 2px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -48,13 +80,20 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--color-border-gold);
+  box-shadow: var(--shadow-md);
 }
 
 .topRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .stars {
@@ -67,16 +106,29 @@
   color: var(--color-gold);
 }
 
+.sampleBadge {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sample-bg);
+  border: 1px solid var(--color-sample-border);
+  color: var(--color-primary-soft);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .quoteIcon {
   color: var(--color-border-medium);
-  font-size: 1.8rem !important;
+  font-size: 1.85rem !important;
+  margin-bottom: 6px;
 }
 
 .quote {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   color: var(--color-text-secondary);
   line-height: 1.65;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .authorBlock {
@@ -88,33 +140,100 @@
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   background: var(--gradient-primary);
-  color: #ffffff;
+  border: 2px solid var(--color-border-gold);
+  color: var(--color-text-on-primary);
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.authorMeta {
+  min-width: 0;
+}
+
 .name {
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--color-text-heading);
 }
 
 .occasion {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--color-text-muted);
+  line-height: 1.4;
 }
 
-@media (max-width: 960px) {
-  .grid {
-    grid-template-columns: 1fr;
+.navBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition: background var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.navBtn:hover {
+  background: var(--gradient-primary);
+  color: var(--color-text-on-primary);
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+.dotsRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-border-medium);
+  cursor: pointer;
+  padding: 0;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.dotActive {
+  width: 26px;
+  background: var(--gradient-primary);
+}
+
+@media (max-width: 679px) {
+  .section {
+    padding: 52px 0;
+  }
+
+  .carouselShell {
+    gap: 8px;
+  }
+
+  .navBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card {
+    padding: 22px;
   }
 }

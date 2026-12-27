@@ -1,0 +1,345 @@
+.panel {
+  background: linear-gradient(135deg, #fff9fc 0%, #f7effc 100%);
+  border: 1.5px solid rgba(110, 28, 133, 0.16);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(76, 14, 94, 0.06);
+}
+
+.header {
+  margin-bottom: 14px;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #15803d;
+  background: #eaf8f1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-size: 1.08rem;
+  color: var(--color-primary);
+  margin: 0 0 4px;
+}
+
+.sub {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.identityRow {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.inputGroup,
+.avatarWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.input,
+.codeInput {
+  border: 1.5px solid var(--color-border-medium);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+  background: #fff;
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.codeInput {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.avatarGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.avatarBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(110, 28, 133, 0.15);
+  background: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.avatarBtn:hover {
+  transform: translateY(-1px);
+}
+
+.avatarActive {
+  border-color: var(--color-primary);
+  background: var(--color-bg-blush);
+  box-shadow: 0 0 0 2px rgba(156, 28, 107, 0.18);
+}
+
+.actionsSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.actionCard {
+  background: #fff;
+  border: 1px solid rgba(110, 28, 133, 0.12);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cardHeading {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text-heading);
+}
+
+.cardHint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.ghostBtn {
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.primaryBtn {
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.secondaryBtn {
+  background: var(--color-bg-blush);
+  color: var(--color-primary);
+  border: 1px solid rgba(156, 28, 107, 0.25);
+}
+
+.ghostBtn {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.primaryBtn:hover,
+.secondaryBtn:hover {
+  transform: translateY(-1px);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.activeTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.statusLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.dotLive,
+.dotWait {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.dotLive {
+  color: #15803d;
+}
+
+.dotWait {
+  color: #b45309;
+}
+
+.phasePill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid var(--color-border-subtle);
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--color-primary);
+}
+
+.codeDisplayRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.codeLabel {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.codeValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--color-primary);
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--color-primary-soft);
+}
+
+.copyChip {
+  background: #fff;
+  border: 1px solid var(--color-border-medium);
+  color: var(--color-primary);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copyChip:hover {
+  background: var(--color-bg-blush);
+}
+
+.hostControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.winnerBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff5d6 0%, #ffe6f2 100%);
+  border: 1.5px solid rgba(201, 150, 54, 0.5);
+  margin-bottom: 12px;
+}
+
+.trophy {
+  font-size: 1.7rem;
+}
+
+.winnerBanner p {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.playerChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.playerSelf {
+  border-color: var(--color-primary-soft);
+  box-shadow: 0 0 0 2px rgba(156, 28, 107, 0.12);
+}
+
+.rank {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--color-text-muted);
+}
+
+.pAvatar {
+  font-size: 1.2rem;
+}
+
+.pMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pName {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.pScore {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-primary-soft);
+  white-space: nowrap;
+}
+
+.error {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+@media (max-width: 720px) {
+  .identityRow,
+  .actionsSplit {
+    grid-template-columns: 1fr;
+  }
+}

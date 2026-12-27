@@ -1,0 +1,9 @@
+.typeTag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-bg-lavender);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}

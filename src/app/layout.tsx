@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/Header/Header";
-import { Footer } from "@/components/Footer/Footer";
+import { SiteChrome } from "@/components/common/SiteChrome";
 import { StoreProvider } from "@/components/common/StoreProvider";
 import { getCurrentUser } from "@/lib/auth";
+import socialLinks from "@/config/social-links.json";
 import "@/styles/global.css";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
@@ -74,9 +74,7 @@ export default async function RootLayout({
       </head>
       <body>
         <StoreProvider initialUser={user}>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <SiteChrome socialLinks={socialLinks}>{children}</SiteChrome>
         </StoreProvider>
       </body>
     </html>

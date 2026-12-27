@@ -1,0 +1,9 @@
+.actionTag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-bg-lavender);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}

@@ -33,7 +33,7 @@ cp .env.example .env
 ```
 
 Required variables:
-- `DATABASE_URL` & `DIRECT_URL`: Neon PostgreSQL connection strings.
+- `DATABASE_URL`: Neon PostgreSQL pooled connection string.
 - `JWT_SECRET`: A secure 64+ character random secret for signing HttpOnly session cookies.
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`: Razorpay API credentials.
 - `RAZORPAY_WEBHOOK_SECRET`: Webhook verification secret (optional for local dev).

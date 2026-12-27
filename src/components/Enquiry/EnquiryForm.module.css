@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Celebration Treasure — Reusable Enquiry Form Component Styles
+   Pure CSS Modules using global.css design tokens (zero inline styles).
+   ========================================================================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.input,
+.select {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-medium);
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  font-size: 0.94rem;
+  padding: 12px 14px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  background: var(--color-surface);
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(110, 28, 133, 0.14);
+}
+
+.inputError {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.errorText {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.serverError {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid rgba(198, 40, 73, 0.28);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-primary);
+  color: var(--color-text-on-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--gradient-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.privacyNote {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Inline Confirmation Card (shown on /enquiry page after submit) */
+.successCard {
+  text-align: center;
+  padding: 26px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.successIconWrap {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(27, 138, 90, 0.16);
+}
+
+.successTitle {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  color: var(--color-text-heading);
+}
+
+.successText {
+  max-width: 480px;
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.refBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-lavender);
+  border: 1.5px dashed var(--color-primary-light);
+}
+
+.refLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.refValue {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+}
+
+.copyBtn {
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.copyBtn:hover {
+  background: var(--color-bg-blush);
+}
+
+.resetBtn {
+  margin-top: 6px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.resetBtn:hover {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+@media (max-width: 640px) {
+  .form {
+    gap: 12px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .refBox {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,165 @@
+.chartWrap {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ordersChartWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ordersSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gridLine {
+  stroke: var(--color-border-subtle);
+  stroke-dasharray: 4 4;
+}
+
+.axisText {
+  font-size: 11px;
+  fill: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.pointGroup {
+  cursor: pointer;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyChart {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  padding: 28px 12px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .ordersSvg {
+    min-width: 720px;
+  }
+}
+
+.barChart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+  gap: 10px;
+  align-items: end;
+  height: 190px;
+  padding-top: 12px;
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+}
+
+.barValue {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.barTrack {
+  flex: 1;
+  width: 100%;
+  max-width: 28px;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--color-surface-muted);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.barFill {
+  width: 100%;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--gradient-romantic);
+  transition: height var(--transition-smooth);
+}
+
+.barLabel {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.donutWrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.donutSvg {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.donutTotal {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  fill: var(--color-primary);
+}
+
+.donutCaption {
+  font-size: 0.72rem;
+  fill: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 150px;
+}
+
+.legendItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.legendLabel {
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.legendVal {
+  color: var(--color-primary);
+}

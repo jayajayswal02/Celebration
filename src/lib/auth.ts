@@ -180,6 +180,22 @@ export async function getCurrentUser(): Promise<AuthUserDTO | null> {
         emailVerified: user.emailVerified,
       };
     } catch {
+      if (
+        process.env.NODE_ENV !== "production" &&
+        claims.role === "ADMIN" &&
+        claims.email ===
+          (process.env.ADMIN_DEMO_EMAIL ?? "admin@celebrationtreasure.com")
+      ) {
+        return {
+          id: claims.sub,
+          email: claims.email,
+          name: "Aarav (Platform Admin)",
+          phone: null,
+          avatarUrl: null,
+          role: "ADMIN",
+          emailVerified: true,
+        };
+      }
       return null;
     }
   }

@@ -13,12 +13,12 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { useStore } from "@/components/common/StoreProvider";
+import { useEnquiryPopup } from "@/components/Enquiry/EnquiryPopup";
 import styles from "./Header.module.css";
 
 interface NavDropdownItem {
   label: string;
   href: string;
-  description?: string;
 }
 
 interface NavItem {
@@ -29,16 +29,18 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "How It Works", href: "/#how-it-works" },
   {
     label: "Explore Celebrations",
     href: "/explore",
     children: [
-      { label: "All Celebrations", href: "/explore", description: "Browse the entire marketplace" },
-      { label: "Wedding", href: "/explore?occasion=wedding", description: "Websites, invites & registries" },
-      { label: "Birthday", href: "/explore?occasion=birthday", description: "Wish walls & party hubs" },
-      { label: "Anniversary", href: "/explore?occasion=anniversary", description: "Golden memory timelines" },
-      { label: "Valentine's & Rose Day", href: "/explore?occasion=valentines-day", description: "Romantic digital gifts" },
-      { label: "Baby Shower & Graduation", href: "/explore?occasion=baby-shower", description: "Milestone keepsakes" },
+      { label: "All Celebrations", href: "/explore" },
+      { label: "Wedding", href: "/explore?occasion=wedding" },
+      { label: "Birthday", href: "/explore?occasion=birthday" },
+      { label: "Anniversary", href: "/explore?occasion=anniversary" },
+      { label: "Valentine's & Rose Day", href: "/explore?occasion=valentines-day" },
+      { label: "Baby Shower & Graduation", href: "/explore?occasion=baby-shower" },
     ],
   },
   {
@@ -74,24 +76,24 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Interactive Experiences",
-    href: "/explore?category=interactive-experiences",
+    href: "/games",
     children: [
-      { label: "Couple Quizzes", href: "/explore?category=interactive-experiences&search=quiz" },
-      { label: "Digital Guestbooks", href: "/explore?category=interactive-experiences&search=guestbook" },
-      { label: "Photo & Video Galleries", href: "/explore?category=interactive-experiences" },
-      { label: "Live Demo Celebration", href: "/celebrate/aarav-ananya-wedding" },
+      { label: "Couple Games", href: "/games?category=couple" },
+      { label: "Romantic Games", href: "/games?category=romantic" },
+      { label: "Birthday Games", href: "/games?category=birthday" },
+      { label: "Wedding Games", href: "/games?category=wedding" },
     ],
   },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "About Us", href: "/about" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, cartCount, wishlistCount } = useStore();
+  const { openPopup: openEnquiryPopup } = useEnquiryPopup();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const headerRef = useRef<HTMLElement>(null);
@@ -99,6 +101,7 @@ export function Header() {
   useEffect(() => {
     setOpenDropdown(null);
     setMobileOpen(false);
+    setOpenMobileGroup(null);
     setSearchOpen(false);
   }, [pathname]);
 
@@ -109,8 +112,19 @@ export function Header() {
         setSearchOpen(false);
       }
     }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
+        setSearchOpen(false);
+        setMobileOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   function handleSearchSubmit(e: React.FormEvent) {
@@ -158,44 +172,64 @@ export function Header() {
                 : !item.href.includes("#") &&
                   !item.href.includes("?") &&
                   pathname.startsWith(baseHref);
+            const hasMenu = Boolean(item.children?.length);
             const isOpen = openDropdown === item.label;
 
             return (
               <div
                 key={item.label}
                 className={styles.navItemWrap}
-                onMouseEnter={() => item.children && setOpenDropdown(item.label)}
-                onMouseLeave={() => item.children && setOpenDropdown(null)}
+                onMouseEnter={() => hasMenu && setOpenDropdown(item.label)}
+                onMouseLeave={() => hasMenu && setOpenDropdown(null)}
               >
-                <Link
-                  href={item.href}
-                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
-                >
-                  <span>{item.label}</span>
-                  {item.children && (
-                    <KeyboardArrowDownIcon className={styles.chevronIcon} />
-                  )}
-                </Link>
+                {hasMenu ? (
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() =>
+                      setOpenDropdown((prev) => (prev === item.label ? null : item.label))
+                    }
+                    className={`${styles.navLink} ${styles.navTriggerBtn} ${
+                      isActive || isOpen ? styles.navLinkActive : ""
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <KeyboardArrowDownIcon
+                      className={`${styles.chevronIcon} ${
+                        isOpen ? styles.chevronOpen : ""
+                      }`}
+                    />
+                  </button>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                  >
+                    <span>{item.label}</span>
+                  </Link>
+                )}
 
                 <AnimatePresence>
-                  {item.children && isOpen && (
+                  {hasMenu && item.children && isOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 8 }}
+                      role="menu"
+                      aria-label={item.label}
+                      initial={{ opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.18 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className={styles.dropdown}
                     >
                       {item.children.map((child) => (
                         <Link
                           key={child.href + child.label}
                           href={child.href}
+                          role="menuitem"
                           className={styles.dropdownLink}
+                          onClick={() => setOpenDropdown(null)}
                         >
-                          <span className={styles.dropdownTitle}>{child.label}</span>
-                          {child.description && (
-                            <span className={styles.dropdownDesc}>{child.description}</span>
-                          )}
+                          {child.label}
                         </Link>
                       ))}
                     </motion.div>
@@ -207,6 +241,7 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
+          
           <button
             type="button"
             className={styles.iconBtn}
@@ -289,22 +324,76 @@ export function Header() {
             className={styles.mobileDrawer}
           >
             <div className={styles.mobileNavList}>
-              {NAV_ITEMS.map((item) => (
-                <div key={item.label} className={styles.mobileGroup}>
-                  <Link href={item.href} className={styles.mobileMainLink}>
-                    {item.label}
-                  </Link>
-                  {item.children && (
-                    <div className={styles.mobileSubList}>
-                      {item.children.map((sub) => (
-                        <Link key={sub.href + sub.label} href={sub.href} className={styles.mobileSubLink}>
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const hasMenu = Boolean(item.children?.length);
+                const isGroupOpen = openMobileGroup === item.label;
+
+                return (
+                  <div key={item.label} className={styles.mobileGroup}>
+                    {hasMenu ? (
+                      <button
+                        type="button"
+                        aria-expanded={isGroupOpen}
+                        className={styles.mobileAccordionBtn}
+                        onClick={() =>
+                          setOpenMobileGroup((prev) => (prev === item.label ? null : item.label))
+                        }
+                      >
+                        <span>{item.label}</span>
+                        <KeyboardArrowDownIcon
+                          className={`${styles.chevronIcon} ${
+                            isGroupOpen ? styles.chevronOpen : ""
+                          }`}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={styles.mobileMainLink}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+
+                    <AnimatePresence initial={false}>
+                      {hasMenu && item.children && isGroupOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                          className={styles.mobileSubList}
+                        >
+                          {item.children.map((sub) => (
+                            <Link
+                              key={sub.href + sub.label}
+                              href={sub.href}
+                              className={styles.mobileSubLink}
+                              onClick={() => {
+                                setMobileOpen(false);
+                                setOpenMobileGroup(null);
+                              }}
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+              <button
+                type="button"
+                className={styles.mobileEnquireBtn}
+                onClick={() => {
+                  setMobileOpen(false);
+                  openEnquiryPopup();
+                }}
+              >
+                Enquire Now
+              </button>
               <div className={styles.mobileAuthRow}>
                 {user ? (
                   <>

@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Celebration Treasure — Reusable Social Media Links Styles
+   Pure CSS Modules using global.css design tokens.
+   ========================================================================== */
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.iconLink {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--color-social-bg);
+  color: var(--color-social-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.iconSvg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.iconLink:hover,
+.iconLink:focus-visible {
+  background: var(--color-social-bg-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.instagram:hover,
+.instagram:focus-visible {
+  color: var(--color-brand-instagram);
+}
+
+.pinterest:hover,
+.pinterest:focus-visible {
+  color: var(--color-brand-pinterest);
+}
+
+.youtube:hover,
+.youtube:focus-visible {
+  color: var(--color-brand-youtube);
+}
+
+.facebook:hover,
+.facebook:focus-visible {
+  color: var(--color-brand-facebook);
+}
+
+.linkedin:hover,
+.linkedin:focus-visible {
+  color: var(--color-brand-linkedin);
+}
+
+.x:hover,
+.x:focus-visible {
+  color: var(--color-brand-x);
+}
+
+@media (max-width: 600px) {
+  .list {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .iconLink {
+    width: 48px;
+    height: 48px;
+  }
+
+  .iconSvg {
+    width: 22px;
+    height: 22px;
+  }
+}

@@ -1,0 +1,10 @@
+.codeTag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: var(--color-primary);
+  background: var(--color-bg-blush);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+}

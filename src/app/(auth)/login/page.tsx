@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
+import VisibilityOffRoundedIcon from "@mui/icons-material/VisibilityOffRounded";
 import { loginSchema } from "@/lib/validators";
 import { useStore } from "@/components/common/StoreProvider";
 import styles from "@/components/Auth/AuthPages.module.css";
@@ -16,6 +18,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { setUser, showToast } = useStore();
   const [serverError, setServerError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -81,13 +84,29 @@ export default function LoginPage() {
             <label htmlFor="password" className={styles.label}>
               Password
             </label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              className={styles.input}
-              {...register("password")}
-            />
+            <div className={styles.passwordWrap}>
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                className={styles.passwordInput}
+                {...register("password")}
+              />
+              <button
+                type="button"
+                className={styles.eyeBtn}
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <VisibilityOffRoundedIcon fontSize="small" />
+                ) : (
+                  <VisibilityRoundedIcon fontSize="small" />
+                )}
+              </button>
+            </div>
             {errors.password && (
               <span className={styles.error}>{errors.password.message}</span>
             )}
@@ -103,14 +122,6 @@ export default function LoginPage() {
           <span>
             New here? <Link href="/register">Create account</Link>
           </span>
-        </div>
-
-        <div className={styles.demoHint}>
-          <strong>Seeded Accounts (after running db:seed):</strong>
-          <br />
-          Customer: priya@celebrationtreasure.com / Celebrate@2026
-          <br />
-          Admin: admin@celebrationtreasure.com / Admin@Treasure2026
         </div>
       </div>
     </section>

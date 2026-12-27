@@ -994,30 +994,76 @@ export const SAMPLE_REVIEWS: ReviewDTO[] = [
   },
 ];
 
-export const TESTIMONIALS_DATA = [
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  initials: string;
+  occasion: string;
+  serviceUsed: string;
+  quote: string;
+  rating: number;
+  isSample: true;
+}
+
+/**
+ * Sample testimonial placeholders clearly marked as sample content.
+ * Replace with verified customer reviews when available.
+ */
+export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
-    id: "test-1",
-    name: "Ananya & Vikram",
-    occasion: "Wedding Celebration Website",
+    id: "sample-test-1",
+    name: "Sample Customer — A. & V.",
+    initials: "AV",
+    occasion: "Wedding Celebration",
+    serviceUsed: "Royal Floral Wedding Website",
     quote:
-      "Celebration Treasure turned our wedding invitation into an unforgettable digital keepsake. Our families loved the RSVP tracker, countdown, and shared photo vault.",
+      "Sample review preview: Guests appreciated having our story timeline, venue directions, RSVP form, and shared photo wall inside one refined digital link.",
     rating: 5,
+    isSample: true,
   },
   {
-    id: "test-2",
-    name: "Sneha Deshmukh",
-    occasion: "30th Birthday Tribute Hub",
+    id: "sample-test-2",
+    name: "Sample Customer — S. D.",
+    initials: "SD",
+    occasion: "30th Birthday",
+    serviceUsed: "Milestone Birthday Celebration Hub",
     quote:
-      "Within minutes of purchase, I personalized the birthday site, invited 40 friends, and surprised my best friend with a glowing wish wall and trivia game!",
+      "Sample review preview: Friends from different cities were able to sign the surprise wish wall and join the birthday trivia game within minutes.",
     rating: 5,
+    isSample: true,
   },
   {
-    id: "test-3",
-    name: "Kabir Malhotra",
-    occasion: "Valentine's 7-Day Surprise",
+    id: "sample-test-3",
+    name: "Sample Customer — K. M.",
+    initials: "KM",
+    occasion: "Valentine's Week",
+    serviceUsed: "7 Days of Love Surprise Box",
     quote:
-      "Way more thoughtful than a generic eCard. Every reveal felt romantic, refined, and deeply personal. My partner still re-reads the promise cards.",
+      "Sample review preview: Each daily digital card felt thoughtful, romantic, and easy to share—especially for a long-distance celebration.",
     rating: 5,
+    isSample: true,
+  },
+  {
+    id: "sample-test-4",
+    name: "Sample Customer — R. & N.",
+    initials: "RN",
+    occasion: "10th Anniversary",
+    serviceUsed: "Golden Memories Anniversary Website",
+    quote:
+      "Sample review preview: Turning a decade of photos and short notes into an interactive keepsake timeline made our anniversary evening feel truly special.",
+    rating: 5,
+    isSample: true,
+  },
+  {
+    id: "sample-test-5",
+    name: "Sample Customer — P. K.",
+    initials: "PK",
+    occasion: "Engagement & Save the Date",
+    serviceUsed: "Gold Foil Royal Wedding Invitation",
+    quote:
+      "Sample review preview: The wax-seal reveal looked wonderful on mobile browsers and kept every guest RSVP organized in one place.",
+    rating: 5,
+    isSample: true,
   },
 ];
 

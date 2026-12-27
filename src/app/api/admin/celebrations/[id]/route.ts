@@ -1,48 +1,77 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
-import { verifySameOrigin } from "@/lib/csrf";
-import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
+import { handlePrismaError, requireAdminApi, writeAuditLog } from "@/lib/admin/auth";
+import { adminCelebrationPatchSchema } from "@/lib/admin/validators";
+import { prisma } from "@/lib/prisma";
 
 export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  if (!verifySameOrigin(request)) {
-    return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
-  }
+  const { admin, response } = await requireAdminApi(request);
+  if (response || !admin) return response!;
   const { id } = await context.params;
-  try {
-    const admin = await requireAdmin();
-    if (!isDatabaseConfigured()) {
-      return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
-    }
 
-    const body = (await request.json()) as {
-      status?: "DRAFT" | "PUBLISHED" | "ARCHIVED" | "FLAGGED";
-    };
-    if (!body.status) {
-      return NextResponse.json({ error: "Missing status" }, { status: 400 });
+  try {
+    const body = await request.json();
+    const parsed = adminCelebrationPatchSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid celebration update" },
+        { status: 400 }
+      );
     }
 
     const updated = await prisma.celebration.update({
       where: { id },
-      data: { status: body.status },
+      data: {
+        ...(parsed.data.title !== undefined ? { title: parsed.data.title } : {}),
+        ...(parsed.data.themeKey !== undefined ? { themeKey: parsed.data.themeKey } : {}),
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
+        ...(parsed.data.isPublic !== undefined ? { isPublic: parsed.data.isPublic } : {}),
+        ...(parsed.data.occasionType !== undefined
+          ? { occasionType: parsed.data.occasionType }
+          : {}),
+        ...(parsed.data.venue !== undefined ? { venue: parsed.data.venue } : {}),
+        ...(parsed.data.customData !== undefined
+          ? { customData: parsed.data.customData as Prisma.InputJsonValue }
+          : {}),
+      },
     });
 
-    await prisma.auditLog.create({
-      data: {
-        userId: admin.id,
-        action: `ADMIN_CELEBRATION_${body.status}`,
-        entityType: "Celebration",
-        entityId: id,
-      },
+    await writeAuditLog({
+      userId: admin.id,
+      action: `ADMIN_CELEBRATION_${parsed.data.status ?? "UPDATED"}`,
+      entityType: "Celebration",
+      entityId: id,
+      request,
     });
 
     return NextResponse.json({ celebration: updated });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "";
-    if (msg === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (msg === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: "Failed to moderate celebration" }, { status: 500 });
+    return handlePrismaError(err, "Failed to update celebration.");
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { admin, response } = await requireAdminApi(request, { fullAdminOnly: true });
+  if (response || !admin) return response!;
+  const { id } = await context.params;
+
+  try {
+    await prisma.celebration.delete({ where: { id } });
+    await writeAuditLog({
+      userId: admin.id,
+      action: "ADMIN_CELEBRATION_DELETED",
+      entityType: "Celebration",
+      entityId: id,
+      request,
+    });
+    return NextResponse.json({ deleted: true });
+  } catch (err) {
+    return handlePrismaError(err, "Failed to delete celebration.");
   }
 }

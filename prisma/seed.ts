@@ -48,7 +48,11 @@ async function main() {
 
   const adminUser = await prisma.user.upsert({
     where: { email: "admin@celebrationtreasure.com" },
-    update: {},
+    update: {
+      passwordHash: adminPasswordHash,
+      isActive: true,
+      roleId: adminRole.id,
+    },
     create: {
       email: "admin@celebrationtreasure.com",
       name: "Aarav (Platform Admin)",
@@ -61,7 +65,11 @@ async function main() {
 
   const customerUser = await prisma.user.upsert({
     where: { email: "priya@celebrationtreasure.com" },
-    update: {},
+    update: {
+      passwordHash: customerPasswordHash,
+      isActive: true,
+      roleId: customerRole.id,
+    },
     create: {
       email: "priya@celebrationtreasure.com",
       name: "Priya Sharma",

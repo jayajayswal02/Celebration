@@ -4,6 +4,7 @@
   "private": true,
   "description": "Celebration Treasure — Every Celebration. One Destination. Digital celebration marketplace and interactive experience platform.",
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -21,6 +22,8 @@
     "@hookform/resolvers": "^5.0.1",
     "@mui/icons-material": "^7.0.2",
     "@mui/material": "^7.0.2",
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30",
     "@prisma/client": "^6.6.0",
     "bcryptjs": "^3.0.2",
     "canvas-confetti": "^1.9.3",

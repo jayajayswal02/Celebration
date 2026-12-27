@@ -1,0 +1,9 @@
+.scalePill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-info);
+  background: var(--color-info-bg);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}

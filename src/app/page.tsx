@@ -7,6 +7,7 @@ import { FeaturedProducts } from "@/components/FeaturedProducts/FeaturedProducts
 import { CelebrationWebsites } from "@/components/CelebrationWebsites/CelebrationWebsites";
 import { DigitalGifts } from "@/components/DigitalGifts/DigitalGifts";
 import { Testimonials } from "@/components/Testimonials/Testimonials";
+import { BlogSection } from "@/components/Blog/BlogSection";
 import { HowItWorks } from "@/components/HowItWorks/HowItWorks";
 import { getOccasions, getProducts } from "@/services/catalog.service";
 
@@ -64,6 +65,7 @@ export default async function HomePage() {
         experienceProducts={expRes.products}
       />
       <Testimonials />
+      <BlogSection />
       <HowItWorks />
     </>
   );
