@@ -1,426 +1,527 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import SearchIcon from "@mui/icons-material/Search";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
-import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import MenuIcon from "@mui/icons-material/Menu";
-import CloseIcon from "@mui/icons-material/Close";
+import {
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  Send,
+  ShoppingCart,
+  User,
+  X,
+} from "lucide-react";
 import { useStore } from "@/components/common/StoreProvider";
 import { useEnquiryPopup } from "@/components/Enquiry/EnquiryPopup";
 import styles from "./Header.module.css";
 
-interface NavDropdownItem {
+/* ---------- Navigation data ---------- */
+interface NavLink {
   label: string;
   href: string;
+}
+interface NavGroup {
+  title?: string;
+  links: NavLink[];
+}
+interface NavItem extends NavLink {
+  groups?: NavGroup[];
 }
 
-interface NavItem {
-  label: string;
-  href: string;
-  children?: NavDropdownItem[];
-}
+const link = (label: string, href: string): NavLink => ({ label, href });
+const explore = (params: string) => `/explore?${params}`;
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "How It Works", href: "/#how-it-works" },
+  link("Home", "/"),
   {
-    label: "Explore Celebrations",
-    href: "/explore",
-    children: [
-      { label: "All Celebrations", href: "/explore" },
-      { label: "Wedding", href: "/explore?occasion=wedding" },
-      { label: "Birthday", href: "/explore?occasion=birthday" },
-      { label: "Anniversary", href: "/explore?occasion=anniversary" },
-      { label: "Valentine's & Rose Day", href: "/explore?occasion=valentines-day" },
-      { label: "Baby Shower & Graduation", href: "/explore?occasion=baby-shower" },
+    ...link("About", "/about"),
+    groups: [
+      {
+        links: [
+          link("About Us", "/about"),
+          link("How It Works", "/#how-it-works"),
+        ],
+      },
     ],
   },
   {
-    label: "Celebration Websites",
-    href: "/explore?category=celebration-websites",
-    children: [
-      { label: "Wedding Website", href: "/explore?category=celebration-websites&occasion=wedding" },
-      { label: "Birthday Website", href: "/explore?category=celebration-websites&occasion=birthday" },
-      { label: "Anniversary Website", href: "/explore?category=celebration-websites&occasion=anniversary" },
-      { label: "Engagement Website", href: "/explore?category=celebration-websites&occasion=engagement" },
-      { label: "Baby Shower Website", href: "/explore?category=celebration-websites&occasion=baby-shower" },
+    ...link("Occasions", "/explore"),
+    groups: [
+      {
+        links: [
+          link("All celebrations", "/explore"),
+          link("Wedding", explore("occasion=wedding")),
+          link("Birthday", explore("occasion=birthday")),
+          link("Anniversary", explore("occasion=anniversary")),
+          link("Valentine's & Rose Day", explore("occasion=valentines-day")),
+          link("Baby Shower & Graduation", explore("occasion=baby-shower")),
+        ],
+      },
     ],
   },
   {
-    label: "Digital Invitations",
-    href: "/explore?category=digital-invitations",
-    children: [
-      { label: "Wedding Invitations", href: "/explore?category=digital-invitations&occasion=wedding" },
-      { label: "Birthday Invitations", href: "/explore?category=digital-invitations&occasion=birthday" },
-      { label: "Save the Date", href: "/explore?category=digital-invitations&search=save" },
-      { label: "Thank You Cards", href: "/explore?category=digital-invitations&search=thank" },
+    ...link("Websites", explore("category=celebration-websites")),
+    groups: [
+      {
+        links: [
+          "Wedding",
+          "Birthday",
+          "Anniversary",
+          "Engagement",
+          "Baby Shower",
+        ].map((name) =>
+          link(
+            `${name} Website`,
+            explore(
+              `category=celebration-websites&occasion=${name.toLowerCase().replace(" ", "-")}`,
+            ),
+          ),
+        ),
+      },
     ],
   },
   {
-    label: "Digital Gifts",
-    href: "/explore?category=digital-gifts",
-    children: [
-      { label: "Valentine's Day", href: "/explore?category=digital-gifts&occasion=valentines-day" },
-      { label: "Rose Day", href: "/explore?category=digital-gifts&occasion=rose-day" },
-      { label: "Promise & Propose Day", href: "/explore?category=digital-gifts&occasion=promise-day" },
-      { label: "Festivals & Couple Surprises", href: "/explore?category=digital-gifts" },
+    ...link("Invitations & Gifts", explore("category=digital-invitations")),
+    groups: [
+      {
+        title: "Digital invitations",
+        links: [
+          link(
+            "Wedding Invitations",
+            explore("category=digital-invitations&occasion=wedding"),
+          ),
+          link(
+            "Birthday Invitations",
+            explore("category=digital-invitations&occasion=birthday"),
+          ),
+          link(
+            "Save the Date",
+            explore("category=digital-invitations&search=save"),
+          ),
+          link(
+            "Thank You Cards",
+            explore("category=digital-invitations&search=thank"),
+          ),
+        ],
+      },
+      {
+        title: "Digital gifts",
+        links: [
+          link(
+            "Valentine's Day",
+            explore("category=digital-gifts&occasion=valentines-day"),
+          ),
+          link("Rose Day", explore("category=digital-gifts&occasion=rose-day")),
+          link(
+            "Promise & Propose Day",
+            explore("category=digital-gifts&occasion=promise-day"),
+          ),
+          link(
+            "Festivals & Couple Surprises",
+            explore("category=digital-gifts"),
+          ),
+        ],
+      },
     ],
   },
   {
-    label: "Interactive Experiences",
-    href: "/games",
-    children: [
-      { label: "Couple Games", href: "/games?category=couple" },
-      { label: "Romantic Games", href: "/games?category=romantic" },
-      { label: "Birthday Games", href: "/games?category=birthday" },
-      { label: "Wedding Games", href: "/games?category=wedding" },
+    ...link("Games", "/games"),
+    groups: [
+      {
+        links: ["Couple", "Romantic", "Birthday", "Wedding"].map((name) =>
+          link(`${name} Games`, `/games?category=${name.toLowerCase()}`),
+        ),
+      },
     ],
   },
 ];
 
+/* ---------- SEO structured data ---------- */
+const SITE_URL = "https://www.celebrationtreasure.com";
+const SITE_NAME = "Celebration Treasure";
+const LOGO = "/images/brand/celebration-treasure-logo.png";
+const DESCRIPTION =
+  "Celebration Treasure sells digital celebration products: wedding, birthday and anniversary websites, digital invitations, digital gifts and interactive games.";
+
+const absolute = (path: string) => new URL(path, SITE_URL).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: absolute(LOGO),
+      description: DESCRIPTION,
+      knowsAbout: [
+        "Wedding websites",
+        "Birthday websites",
+        "Digital invitations",
+        "Digital gifts",
+        "Interactive celebration games",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/explore?search={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    ...NAV_ITEMS.map(({ label, href }, index) => ({
+      "@type": "SiteNavigationElement",
+      position: index + 1,
+      name: label,
+      url: absolute(href),
+    })),
+  ],
+};
+
+const json = JSON.stringify(schema).replace(/</g, "\\u003c");
+
+const cx = (...classes: (string | false | undefined)[]) =>
+  classes.filter(Boolean).join(" ");
+
+/* ---------- Header ---------- */
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, cartCount, wishlistCount } = useStore();
-  const { openPopup: openEnquiryPopup } = useEnquiryPopup();
+  const { openPopup } = useEnquiryPopup();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const headerRef = useRef<HTMLElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  function closeAll() {
     setOpenDropdown(null);
     setMobileOpen(false);
-    setOpenMobileGroup(null);
-    setSearchOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    function handleOutside(e: MouseEvent) {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
-        setSearchOpen(false);
-      }
-    }
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setOpenDropdown(null);
-        setSearchOpen(false);
-        setMobileOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  function handleSearchSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const trimmed = searchQuery.trim();
-    if (!trimmed) {
-      router.push("/explore");
-    } else {
-      router.push(`/explore?search=${encodeURIComponent(trimmed)}`);
-    }
     setSearchOpen(false);
   }
 
+  useEffect(closeAll, [pathname]);
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) closeAll();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAll();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  // Lock page scroll while the drawer is open, and close it on desktop widths
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => desktop.matches && setMobileOpen(false);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", onChange);
+    return () => {
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", onChange);
+    };
+  }, [mobileOpen]);
+
+  function handleSearch(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const query = String(
+      new FormData(e.currentTarget).get("search") ?? "",
+    ).trim();
+    router.push(
+      query ? `/explore?search=${encodeURIComponent(query)}` : "/explore",
+    );
+    closeAll();
+  }
+
+  const isAdmin = user?.role === "ADMIN";
+  const accountHref = user ? (isAdmin ? "/admin" : "/dashboard") : "/login";
+
   return (
     <header ref={headerRef} className={styles.header}>
-      <div className={`ct-container ${styles.inner}`}>
-        <div className={styles.leftGroup}>
-          <Link href="/" className={styles.logo} aria-label="Celebration Treasure Home">
-            <span className={styles.logoIcon}>
-              <Image
-                src="/images/brand/celebration-treasure-logo.png"
-                alt="Celebration Treasure logo"
-                width={50}
-                height={50}
-                priority
-                className={styles.logoImage}
-              />
-            </span>
-            <span className={styles.logoText}>
-              <span className={styles.logoTop}>Celebration</span>
-              <span className={styles.logoBottom}>Treasure</span>
-            </span>
-          </Link>
-          <span className={styles.brandDivider} aria-hidden="true" />
-        </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: json }}
+      />
 
-        <nav className={styles.desktopNav} aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => {
-            const baseHref = item.href.split("?")[0] || "/";
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : item.href === "/explore"
-                ? pathname === "/explore"
-                : !item.href.includes("#") &&
-                  !item.href.includes("?") &&
-                  pathname.startsWith(baseHref);
-            const hasMenu = Boolean(item.children?.length);
-            const isOpen = openDropdown === item.label;
+      <div className={cx("ct-container", styles.bar)}>
+        <button
+          type="button"
+          className={cx(styles.iconBtn, styles.menuBtn)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="primary-nav"
+          onClick={() => {
+            setSearchOpen(false);
+            setMobileOpen((open) => !open);
+          }}
+        >
+          {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
 
-            return (
-              <div
-                key={item.label}
-                className={styles.navItemWrap}
-                onMouseEnter={() => hasMenu && setOpenDropdown(item.label)}
-                onMouseLeave={() => hasMenu && setOpenDropdown(null)}
-              >
-                {hasMenu ? (
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-haspopup="menu"
-                    onClick={() =>
-                      setOpenDropdown((prev) => (prev === item.label ? null : item.label))
-                    }
-                    className={`${styles.navLink} ${styles.navTriggerBtn} ${
-                      isActive || isOpen ? styles.navLinkActive : ""
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <KeyboardArrowDownIcon
-                      className={`${styles.chevronIcon} ${
-                        isOpen ? styles.chevronOpen : ""
-                      }`}
-                    />
-                  </button>
-                ) : (
+        <Link
+          href="/"
+          className={styles.logo}
+          aria-label="Celebration Treasure home"
+        >
+          <Image
+            src={LOGO}
+            alt=""
+            width={40}
+            height={40}
+            priority
+            className={styles.logoImage}
+          />
+          <span className={styles.logoText}>Celebration Treasure</span>
+        </Link>
+
+        {mobileOpen && (
+          <div
+            className={styles.overlay}
+            onClick={closeAll}
+            aria-hidden="true"
+          />
+        )}
+
+        <nav
+          id="primary-nav"
+          aria-label="Primary"
+          className={cx(styles.nav, mobileOpen && styles.navOpen)}
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a")) closeAll();
+          }}
+        >
+          <div className={styles.drawerHead}>
+            <span className={styles.logoText}>Celebration Treasure</span>
+            <button
+              type="button"
+              className={styles.iconBtn}
+              aria-label="Close menu"
+              onClick={closeAll}
+            >
+              <X aria-hidden="true" />
+            </button>
+          </div>
+
+          <ul className={styles.navList}>
+            {NAV_ITEMS.map(({ label, href, groups }) => {
+              const isOpen = openDropdown === label;
+              const isActive =
+                href === "/"
+                  ? pathname === "/"
+                  : !href.includes("?") && pathname.startsWith(href);
+
+              return (
+                <li
+                  key={label}
+                  className={cx(styles.navItem, isOpen && styles.itemOpen)}
+                  onPointerEnter={(e) =>
+                    e.pointerType === "mouse" &&
+                    setOpenDropdown(groups ? label : null)
+                  }
+                  onPointerLeave={(e) =>
+                    e.pointerType === "mouse" && setOpenDropdown(null)
+                  }
+                >
                   <Link
-                    href={item.href}
-                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                    href={href}
+                    className={cx(styles.navLink, isActive && styles.active)}
+                    aria-current={isActive ? "page" : undefined}
                   >
-                    <span>{item.label}</span>
+                    {label}
                   </Link>
-                )}
+                  {groups && (
+                    <>
+                      <button
+                        type="button"
+                        className={styles.chevronBtn}
+                        aria-label={`${label} menu`}
+                        aria-expanded={isOpen}
+                        onClick={(e) => {
+                          const byMouse =
+                            (e.nativeEvent as PointerEvent).pointerType ===
+                            "mouse";
+                          setOpenDropdown((prev) =>
+                            !byMouse && prev === label ? null : label,
+                          );
+                        }}
+                      >
+                        <ChevronDown aria-hidden="true" />
+                      </button>
 
-                <AnimatePresence>
-                  {hasMenu && item.children && isOpen && (
-                    <motion.div
-                      role="menu"
-                      aria-label={item.label}
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className={styles.dropdown}
-                    >
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href + child.label}
-                          href={child.href}
-                          role="menuitem"
-                          className={styles.dropdownLink}
-                          onClick={() => setOpenDropdown(null)}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </motion.div>
+                      <div
+                        className={cx(
+                          styles.dropdown,
+                          groups.length > 1 && styles.wide,
+                        )}
+                      >
+                        {groups.map((group, i) => (
+                          <div key={group.title ?? i}>
+                            {group.title && (
+                              <p className={styles.groupTitle}>{group.title}</p>
+                            )}
+                            <ul>
+                              {group.links.map((child) => (
+                                <li key={child.label}>
+                                  <Link
+                                    href={child.href}
+                                    className={styles.dropdownLink}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </>
                   )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+                </li>
+              );
+            })}
+
+            <li className={styles.mobileCtas}>
+              <button
+                type="button"
+                className={styles.primaryBtn}
+                onClick={() => {
+                  closeAll();
+                  openPopup();
+                }}
+              >
+                <Send aria-hidden="true" />
+                Enquire now
+              </button>
+              <Link href={accountHref} className={styles.outlineBtn}>
+                {user ? (isAdmin ? "Admin panel" : "My dashboard") : "Sign in"}
+              </Link>
+              {!user && (
+                <Link href="/register" className={styles.outlineBtn}>
+                  Create account
+                </Link>
+              )}
+              {isAdmin && (
+                <Link href="/dashboard" className={styles.outlineBtn}>
+                  My dashboard
+                </Link>
+              )}
+            </li>
+          </ul>
         </nav>
 
         <div className={styles.actions}>
-          
           <button
             type="button"
             className={styles.iconBtn}
-            aria-label="Search celebrations"
-            onClick={() => setSearchOpen((prev) => !prev)}
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setMobileOpen(false);
+              setSearchOpen((open) => !open);
+            }}
           >
-            <SearchIcon fontSize="small" />
+            {searchOpen ? (
+              <X aria-hidden="true" />
+            ) : (
+              <Search aria-hidden="true" />
+            )}
           </button>
 
           <Link
             href={user ? "/dashboard?tab=wishlist" : "/wishlist"}
             className={styles.iconBtn}
-            aria-label={`Wishlist (${wishlistCount} items)`}
+            aria-label={`Wishlist, ${wishlistCount} items`}
           >
-            <FavoriteBorderIcon fontSize="small" />
-            <span className={styles.badge}>{wishlistCount}</span>
+            <Heart aria-hidden="true" />
+            {wishlistCount > 0 && (
+              <span className={styles.badge}>{wishlistCount}</span>
+            )}
           </Link>
 
           <Link
-            href={user ? (user.role === "ADMIN" ? "/admin" : "/dashboard") : "/login"}
-            className={styles.iconBtn}
-            aria-label={user ? `Account (${user.name})` : "Sign in"}
-            title={user ? `${user.name} (${user.role})` : "Sign in"}
+            href={accountHref}
+            className={cx(styles.iconBtn, styles.account)}
+            aria-label={user ? `Account, ${user.name}` : "Sign in"}
+            title={user ? user.name : "Sign in"}
           >
-            <PersonOutlineIcon fontSize="small" />
+            <User aria-hidden="true" />
           </Link>
 
           <Link
             href="/cart"
             className={styles.iconBtn}
-            aria-label={`Shopping cart (${cartCount} items)`}
+            aria-label={`Shopping cart, ${cartCount} items`}
           >
-            <ShoppingCartOutlinedIcon fontSize="small" />
-            <span className={styles.badge}>{cartCount}</span>
+            <ShoppingCart aria-hidden="true" />
+            {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
           </Link>
 
           <button
             type="button"
-            className={styles.mobileMenuBtn}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((prev) => !prev)}
+            className={cx(styles.primaryBtn, styles.enquireBtn)}
+            onClick={openPopup}
           >
-            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+            <Send aria-hidden="true" />
+            Enquire now
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {searchOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className={styles.searchBarDrawer}
+      {searchOpen && (
+        <div className={styles.searchPanel}>
+          <form
+            role="search"
+            action="/explore"
+            onSubmit={handleSearch}
+            className={styles.search}
           >
-            <form onSubmit={handleSearchSubmit} className={`ct-container ${styles.searchForm}`}>
-              <SearchIcon className={styles.searchDrawerIcon} />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search wedding websites, birthday invites, rose day gifts..."
-                className={styles.searchInput}
-                autoFocus
-              />
-              <button type="submit" className={styles.searchSubmitBtn}>
-                Search
-              </button>
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className={styles.mobileDrawer}
-          >
-            <div className={styles.mobileNavList}>
-              {NAV_ITEMS.map((item) => {
-                const hasMenu = Boolean(item.children?.length);
-                const isGroupOpen = openMobileGroup === item.label;
-
-                return (
-                  <div key={item.label} className={styles.mobileGroup}>
-                    {hasMenu ? (
-                      <button
-                        type="button"
-                        aria-expanded={isGroupOpen}
-                        className={styles.mobileAccordionBtn}
-                        onClick={() =>
-                          setOpenMobileGroup((prev) => (prev === item.label ? null : item.label))
-                        }
-                      >
-                        <span>{item.label}</span>
-                        <KeyboardArrowDownIcon
-                          className={`${styles.chevronIcon} ${
-                            isGroupOpen ? styles.chevronOpen : ""
-                          }`}
-                        />
-                      </button>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className={styles.mobileMainLink}
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-
-                    <AnimatePresence initial={false}>
-                      {hasMenu && item.children && isGroupOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                          className={styles.mobileSubList}
-                        >
-                          {item.children.map((sub) => (
-                            <Link
-                              key={sub.href + sub.label}
-                              href={sub.href}
-                              className={styles.mobileSubLink}
-                              onClick={() => {
-                                setMobileOpen(false);
-                                setOpenMobileGroup(null);
-                              }}
-                            >
-                              {sub.label}
-                            </Link>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-              <button
-                type="button"
-                className={styles.mobileEnquireBtn}
-                onClick={() => {
-                  setMobileOpen(false);
-                  openEnquiryPopup();
-                }}
-              >
-                Enquire Now
-              </button>
-              <div className={styles.mobileAuthRow}>
-                {user ? (
-                  <>
-                    <Link href="/dashboard" className={styles.mobileAuthBtn}>
-                      My Dashboard
-                    </Link>
-                    {user.role === "ADMIN" && (
-                      <Link href="/admin" className={styles.mobileAuthBtnAlt}>
-                        Admin Panel
-                      </Link>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <Link href="/login" className={styles.mobileAuthBtn}>
-                      Sign In
-                    </Link>
-                    <Link href="/register" className={styles.mobileAuthBtnAlt}>
-                      Create Account
-                    </Link>
-                  </>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Search aria-hidden="true" />
+            <input
+              ref={searchRef}
+              type="search"
+              name="search"
+              aria-label="Search celebrations"
+              placeholder="Search invites, websites, gifts"
+              className={styles.searchInput}
+            />
+            <button type="submit" className={styles.primaryBtn}>
+              Search
+            </button>
+            <button
+              type="button"
+              className={styles.iconBtn}
+              aria-label="Close search"
+              onClick={() => setSearchOpen(false)}
+            >
+              <X aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+      )}
     </header>
   );
 }
